@@ -55,4 +55,9 @@ Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与�
 
 账号真实扫码授权、收藏写入、手机锁屏/后台音频及手机 TLS 仍需真机验收。
 
+## 维护与开发者资料
 
+在 Windows 10 Mobile 上播放音乐，并按用户选择接入 MobileCore 活动。
+
+- [贡献指南](CONTRIBUTING.md)
+- [MobileCore 开放 API 与客户端指南](https://github.com/WindowsPhoneBase/MobileCore-Docs-Public)
