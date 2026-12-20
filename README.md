@@ -60,7 +60,7 @@ Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与�
 在 Windows 10 Mobile 上播放音乐，并按用户选择接入 MobileCore 活动。
 
 - [贡献指南](CONTRIBUTING.md)
-- [MobileCore 开放 API 与客户端指南](https://github.com/WindowsPhoneBase/MobileCore-Docs-Public)
+- [MobileCore 开放 API 与客户端指南](https://github.com/WPBase-MobileCore/MobileCore-Docs-Public)
 
 ## 许可证
 
