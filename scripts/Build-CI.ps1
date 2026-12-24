@@ -33,6 +33,11 @@ try {
     & $MSBuild @options
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $Architecture" }
 
+    Get-ChildItem -LiteralPath (Join-Path $projectDir 'AppPackages') -Directory -Filter '.Petrichor.CI_*' |
+        ForEach-Object {
+            $name = $_.Name -replace '^\.Petrichor\.CI_', 'Petrichor.App_'
+            Move-Item -LiteralPath $_.FullName -Destination (Join-Path $_.Parent.FullName $name)
+        }
     Get-ChildItem -LiteralPath (Join-Path $projectDir 'AppPackages') -Recurse -File -Filter '.Petrichor.CI_*.appx' |
         ForEach-Object {
             $name = $_.Name -replace '^\.Petrichor\.CI_', 'Petrichor.App_'
