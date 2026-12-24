@@ -49,7 +49,7 @@ msbuild Petrichor.sln /restore /t:Build /p:Configuration=Release /p:Platform=ARM
 ## 设计与验证
 
 - [HTML 总览设计稿](design/index.html)、[七页补充设计稿](design/pages.html)：概念数据。
-- [本机原生 UWP 运行截图](artifacts/test-results/index.html)：真实接口和真实 XAML 渲染。
+- 本机原生 UWP 运行截图：历史产物，未纳入 Git。
 - [验证记录](docs/VALIDATION.md)、[UWP 接入](docs/UWP-INTEGRATION.md)、[接口说明](docs/API.md)。
 
 ```powershell
@@ -57,7 +57,7 @@ dotnet run --project tests/Petrichor.Core.Tests
 dotnet run --project tests/Petrichor.Core.Tests -- --live
 ```
 
-Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与媒体测试，暂时切换页面、播放测试歌曲，结束后暂停并回到发现页。报告与 PNG 保存在应用 LocalState/TestResults；Release 包不开放这个入口。运行截图也已复制到仓库 artifacts/test-results。
+Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与媒体测试，暂时切换页面、播放测试歌曲，结束后暂停并回到发现页。报告与 PNG 保存在应用 LocalState/TestResults；Release 包不开放这个入口。历史截图未纳入 Git，当前结果以验证记录和 Actions 为准。
 
 账号真实扫码授权、收藏写入、手机锁屏/后台音频及手机 TLS 仍需真机验收。
 
