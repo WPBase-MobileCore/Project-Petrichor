@@ -16,10 +16,12 @@ concurrency:
 jobs:
   uwp:
     name: Unsigned UWP packages
-    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@d14a4a78a5b37c51c4b8a3d7e8a5005936ad927a
+    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@36327ee26902137ad9198056e95c49dede39d95e
     with:
       project: src/Petrichor.App/Petrichor.App.csproj
       expected-min-version: 10.0.15063.0
       architectures: '["ARM", "x86", "x64"]'
       test-command: 'dotnet run --project tests/Petrichor.Core.Tests/Petrichor.Core.Tests.csproj -c Release'
+      build-script: scripts/Build-CI.ps1
+      build-script-args: '{"Architecture":"{arch}","Configuration":"{configuration}","MSBuild":"{msbuild}","TargetSdk":"{target-sdk}"}'
       artifact-name: petrichor

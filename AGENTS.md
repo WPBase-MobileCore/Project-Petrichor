@@ -14,6 +14,7 @@
 - 清单最低系统版本：`10.0.15063.0`。
 - 本地测试或编译检查：`dotnet run --project tests/Petrichor.Core.Tests/Petrichor.Core.Tests.csproj -c Release`。
 - CI 运行离线 Core 测试，并对 ARM、x86、x64 的 Release 未签名包校验架构和最低系统版本。
+- Hosted runner 的较新 UAP SDK 已提供 Windows 元数据引用；`scripts/Build-CI.ps1` 用临时工程覆盖层移除历史重复 `Reference`，避免 XAML 编译器重复类型，源码工程不变。
 
 Windows 构建需要带 UWP 工作负载的 MSBuild、对应 Windows SDK 和 PowerShell。不要在没有真机证据时把桌面调试结果写成手机验收结论。
 

@@ -79,6 +79,7 @@ Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与�
 - 支持范围：Windows 10 Mobile 15063 及以上；桌面端用于开发调试。
 - CI 架构：ARM、x86、x64；最低系统版本以 `Package.appxmanifest` 为准。
 - CI 运行离线 Core 测试，并对 ARM、x86、x64 的 Release 未签名包校验架构和最低系统版本。
+- Hosted runner 的较新 UAP SDK 已提供 Windows 元数据引用；CI 用临时工程覆盖层移除历史重复 `Reference`，避免 XAML 编译器重复类型，源码工程不变。
 - CI 只构建和上传未签名包；正式签名与发布仍由维护者在本地受控环境完成。
 - 发布入口：[GitHub Releases](https://github.com/WPBase-MobileCore/Project-Petrichor/releases)；问题与讨论：[Issues](https://github.com/WPBase-MobileCore/Project-Petrichor/issues)。
 - 贡献前请阅读 [CONTRIBUTING](CONTRIBUTING.md)、[AGENTS](AGENTS.md) 和 [CHANGELOG](CHANGELOG.md)。
