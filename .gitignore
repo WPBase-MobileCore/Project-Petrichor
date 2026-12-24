@@ -76,3 +76,12 @@ AppPackages/
 /store-export/
 
 /wdp/
+
+# Local development and governance tooling
+.dsh/
+.local/
+coverage/
+TestResults/
+*.p7x
+*.appxsignature
+*.tsbuildinfo

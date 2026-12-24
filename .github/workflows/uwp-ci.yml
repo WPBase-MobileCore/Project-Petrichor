@@ -1,0 +1,25 @@
+name: UWP CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uwp-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uwp:
+    name: Unsigned UWP packages
+    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@d1de92fed7adb660e4b9ef229e7feec058db7f8f
+    with:
+      project: src/Petrichor.App/Petrichor.App.csproj
+      expected-min-version: 10.0.15063.0
+      architectures: '["ARM", "x86", "x64"]'
+      test-command: 'dotnet run --project tests/Petrichor.Core.Tests/Petrichor.Core.Tests.csproj -c Release'
+      artifact-name: petrichor
