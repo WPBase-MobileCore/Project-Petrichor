@@ -1,0 +1,22 @@
+name: Protected UWP release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: WPBase-MobileCore/.github/.github/workflows/uwp-release.yml@36327ee26902137ad9198056e95c49dede39d95e
+    with:
+      project: src/Petrichor.App/Petrichor.App.csproj
+      architectures: '["ARM", "x86", "x64"]'
+      expected-min-version: 10.0.15063.0
+      publisher: CN=Petrichor.Development
+      artifact-name: petrichor
+      test-command: dotnet run --project tests/Petrichor.Core.Tests/Petrichor.Core.Tests.csproj -c Release
+    secrets:
+      UWP_PFX_BASE64: ${{ secrets.UWP_PFX_BASE64 }}
+      UWP_PFX_PASSWORD: ${{ secrets.UWP_PFX_PASSWORD }}
