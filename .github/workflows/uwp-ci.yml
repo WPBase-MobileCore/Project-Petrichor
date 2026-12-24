@@ -16,7 +16,7 @@ concurrency:
 jobs:
   uwp:
     name: Unsigned UWP packages
-    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@4938034de43775650eeb49aa954977c270b7af61
+    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@d14a4a78a5b37c51c4b8a3d7e8a5005936ad927a
     with:
       project: src/Petrichor.App/Petrichor.App.csproj
       expected-min-version: 10.0.15063.0
