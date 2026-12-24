@@ -1,5 +1,11 @@
 # 雨声 / Petrichor
 
+[![UWP CI](https://github.com/WPBase-MobileCore/Project-Petrichor/actions/workflows/uwp-ci.yml/badge.svg)](https://github.com/WPBase-MobileCore/Project-Petrichor/actions/workflows/uwp-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Issues](https://img.shields.io/github/issues/WPBase-MobileCore/Project-Petrichor.svg)](https://github.com/WPBase-MobileCore/Project-Petrichor/issues)
+[![Latest release](https://img.shields.io/github/v/release/WPBase-MobileCore/Project-Petrichor.svg)](https://github.com/WPBase-MobileCore/Project-Petrichor/releases)
+
+
 原生 **C# / UWP** 网易云音乐第三方客户端，面向 Windows 10 Mobile 15063 及以上。直接使用 HTTPS 和 WEAPI 访问网易云；手机端不依赖 Node.js 或独立 API 网关。
 
 ## 运行应用
@@ -19,7 +25,7 @@ msbuild Petrichor.sln /restore /t:Build /p:Configuration=Debug /p:Platform=x86
 msbuild Petrichor.sln /restore /t:Build /p:Configuration=Release /p:Platform=ARM
 ```
 
-本机部署使用现有开发者模式与解包注册。脚本目前匹配本机 Visual Studio 18 Community 和 Windows SDK 的安装路径。AppX 尚未签名；手机安装需要匹配发布者的签名和手机部署环境。
+本机部署使用现有开发者模式与解包注册。脚本目前匹配本机 Visual Studio 18 Community 和 Windows SDK 的安装路径。源码清单版本为 **0.3.3.1**，GitHub Releases 最新公开版本为 **0.3.3.15**；两者不同步，安装前请以 Release 页面和包内清单为准。手机安装需要匹配发布者的签名和手机部署环境。
 
 本机系统代理为 127.0.0.1:7897，已只为 `Petrichor.Music_ppvmpn1qcca64` 添加 UWP 回环例外。其他电脑仅在使用本地代理且需要时，以管理员身份运行 `Deploy-Desktop.ps1 -EnableLocalProxy`；脚本不修改全局代理。
 
@@ -43,7 +49,7 @@ msbuild Petrichor.sln /restore /t:Build /p:Configuration=Release /p:Platform=ARM
 ## 设计与验证
 
 - [HTML 总览设计稿](design/index.html)、[七页补充设计稿](design/pages.html)：概念数据。
-- [本机原生 UWP 运行截图](artifacts/test-results/index.html)：真实接口和真实 XAML 渲染。
+- 本机原生 UWP 运行截图：历史产物，未纳入 Git。
 - [验证记录](docs/VALIDATION.md)、[UWP 接入](docs/UWP-INTEGRATION.md)、[接口说明](docs/API.md)。
 
 ```powershell
@@ -51,7 +57,7 @@ dotnet run --project tests/Petrichor.Core.Tests
 dotnet run --project tests/Petrichor.Core.Tests -- --live
 ```
 
-Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与媒体测试，暂时切换页面、播放测试歌曲，结束后暂停并回到发现页。报告与 PNG 保存在应用 LocalState/TestResults；Release 包不开放这个入口。运行截图也已复制到仓库 artifacts/test-results。
+Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与媒体测试，暂时切换页面、播放测试歌曲，结束后暂停并回到发现页。报告与 PNG 保存在应用 LocalState/TestResults；Release 包不开放这个入口。历史截图未纳入 Git，当前结果以验证记录和 Actions 为准。
 
 账号真实扫码授权、收藏写入、手机锁屏/后台音频及手机 TLS 仍需真机验收。
 
@@ -67,3 +73,15 @@ Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与�
 本项目原创代码及项目文档采用 MIT 许可证。第三方代码、依赖、二进制、素材及商标仍按各自条款处理。对第三方组件的许可、版权声明或提供对应源码的义务继续适用。
 
 - [MIT 许可证](LICENSE)
+
+## 持续集成、贡献与安全
+
+- 支持范围：Windows 10 Mobile 15063 及以上；桌面端用于开发调试。
+- CI 架构：ARM、x86、x64；最低系统版本以 `Package.appxmanifest` 为准。
+- CI 运行离线 Core 测试，并对 ARM、x86、x64 的 Release 未签名包校验架构和最低系统版本。
+- Hosted runner 的较新 UAP SDK 已提供 Windows 元数据引用；CI 用临时工程覆盖层移除历史重复 `Reference`，避免 XAML 编译器重复类型，源码工程不变。
+- CI 只构建和上传未签名包；正式签名与发布仍由维护者在本地受控环境完成。
+- 发布入口：[GitHub Releases](https://github.com/WPBase-MobileCore/Project-Petrichor/releases)；问题与讨论：[Issues](https://github.com/WPBase-MobileCore/Project-Petrichor/issues)。
+- 贡献前请阅读 [CONTRIBUTING](CONTRIBUTING.md)、[AGENTS](AGENTS.md) 和 [CHANGELOG](CHANGELOG.md)。
+- 安全漏洞请按 [SECURITY](SECURITY.md) 私下报告，不要在公开 issue 中提交凭据或真实用户数据。
+- 代码所有者：[@Jimmyxiao2009](https://github.com/Jimmyxiao2009)。
