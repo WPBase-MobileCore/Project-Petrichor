@@ -1,7 +1,7 @@
 # 雨声 / Petrichor
 
 [![UWP CI](https://github.com/WPBase-MobileCore/Project-Petrichor/actions/workflows/uwp-ci.yml/badge.svg)](https://github.com/WPBase-MobileCore/Project-Petrichor/actions/workflows/uwp-ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Issues](https://img.shields.io/github/issues/WPBase-MobileCore/Project-Petrichor.svg)](https://github.com/WPBase-MobileCore/Project-Petrichor/issues)
 [![Latest release](https://img.shields.io/github/v/release/WPBase-MobileCore/Project-Petrichor.svg)](https://github.com/WPBase-MobileCore/Project-Petrichor/releases)
 
@@ -70,9 +70,9 @@ Debug 包的 `petrichor://test` 入口会在真实 UWP 进程中执行页面与�
 
 ## 许可证
 
-本项目原创代码及项目文档采用 MIT 许可证。第三方代码、依赖、二进制、素材及商标仍按各自条款处理。对第三方组件的许可、版权声明或提供对应源码的义务继续适用。
+本项目原创代码及项目文档采用 MIT + NO CLAUDE License（MITNC-1.0），仅适用于项目版权持有人有权重新授权的内容。它属于源码可见许可证，不是 OSI 认可的开源许可证。此前已按 MIT 等许可证发布的版本仍适用当时的授权。第三方代码、依赖、二进制、素材及商标仍按各自条款处理。对第三方组件的许可、版权声明或提供对应源码的义务继续适用。
 
-- [MIT 许可证](LICENSE)
+- [MITNC-1.0 许可证](LICENSE)
 
 ## 持续集成、贡献与安全
 
